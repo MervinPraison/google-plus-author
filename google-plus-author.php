@@ -73,15 +73,15 @@ function google_plus_author_short() {
 }
 
 add_shortcode( 'googleplusauthor', 'google_plus_author_short' );
-add_action( 'show_user_profile', 'gplus_author_profile_fields' );
-add_action( 'edit_user_profile', 'gplus_author_profile_fields' );
+add_action( 'show_user_profile', 'google_plus_author_profile_fields' );
+add_action( 'edit_user_profile', 'google_plus_author_profile_fields' );
 
 /**
  * Renders the Google Plus profile fields on user profile screens.
  *
  * @param WP_User $user User object being edited.
  */
-function gplus_author_profile_fields( $user ) {
+function google_plus_author_profile_fields( $user ) {
 	wp_nonce_field( 'gplus_author_update', 'gplus_author_nonce' );
 	?>
 	<h3><?php esc_html_e( 'Google Plus profile information', 'google-plus-author' ); ?></h3>
@@ -105,8 +105,8 @@ function gplus_author_profile_fields( $user ) {
 	<?php
 }
 
-add_action( 'personal_options_update', 'gplus_author_profile_save' );
-add_action( 'edit_user_profile_update', 'gplus_author_profile_save' );
+add_action( 'personal_options_update', 'google_plus_author_profile_save' );
+add_action( 'edit_user_profile_update', 'google_plus_author_profile_save' );
 
 /**
  * Saves Google Plus profile fields on profile update.
@@ -114,7 +114,7 @@ add_action( 'edit_user_profile_update', 'gplus_author_profile_save' );
  * @param int $user_id User ID being saved.
  * @return bool|void
  */
-function gplus_author_profile_save( $user_id ) {
+function google_plus_author_profile_save( $user_id ) {
 	if ( ! isset( $_POST['gplus_author_nonce'] ) ) {
 		return false;
 	}
